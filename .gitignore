@@ -20,3 +20,9 @@ core/deps/glslang/
 .cache/
 compile_commands.json
 CMakeUserPresets.json
+
+# Build directories & PGO artifacts (keep local folders untouched)
+build/
+build-trixie/
+build-trixie-pgo/
+pgo-data/
