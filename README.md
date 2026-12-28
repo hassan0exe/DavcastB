@@ -1,22 +1,20 @@
-# DavCast
+# DavCastB
 
-<img src="shell/linux/flycast.png" alt="DavCast logo" width="150"/>
+<img src="shell/linux/flycast.png" alt="DavCastB logo" width="150"/>
 
-**DavCast** is a Sega Dreamcast, Naomi, Naomi 2 and Atomiswave emulator for RK3326 handhelds (R36S and similar) running DavOS.
+**DavCastB** is a standalone, PGO-optimized Sega Dreamcast, Naomi, Naomi 2, and Atomiswave emulator build for RK3326 handhelds (R36S and similar) running dArkOSen, based on DavCast.
 
 Current version: **1.0.0**
 
-## Fork notice
+## Fork & Credit Notice
 
-DavCast is a distinct, modified fork of [Flycast](https://github.com/flyinghead/flycast), based on Flycast 2.7. It is not affiliated with or endorsed by the Flycast project.
+DavCastB is a standalone build derived from **DavCast** by [djparentx](https://github.com/djparentx) (November–December 2026), which is a modified fork of [Flycast](https://github.com/flyinghead/flycast) (based on Flycast 2.7, derived from [reicast](https://github.com/skmp/reicast-emulator)). Full upstream credit goes to [djparentx](https://github.com/djparentx) and the Flycast/reicast authors. It is not affiliated with or endorsed by DavCast, Flycast, or reicast.
 
-Modified by djparentx, November–December 2026. All changes from Flycast are listed below and in [CHANGELOG.md](CHANGELOG.md).
+All changes from Flycast are listed below and in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-DavCast is licensed under the GNU General Public License v2.0, the same license as Flycast. See [LICENSE](LICENSE).
-
-Flycast is derived from [reicast](https://github.com/skmp/reicast-emulator). Credit for the original emulator goes to the Flycast and reicast authors.
+DavCastB is licensed under the GNU General Public License v2.0, the same license as DavCast and Flycast. See [LICENSE](LICENSE).
 
 ## Build from source (Linux)
 
@@ -34,14 +32,15 @@ Flycast is derived from [reicast](https://github.com/skmp/reicast-emulator). Cre
 
 DavCast includes a profile-guided optimization (PGO) profile in `pgo/davcast-pgo.tar.gz`. It was recorded on an RK3326 handheld. The compiler reads it during the build; the built binary does not need it. It only works with gcc 14 (Debian Trixie) on aarch64 with the flags below; other compilers or versions ignore it with a warning.
 
+
 ```
-$ git clone --recursive --branch v1.0.0 https://github.com/djparentx/Davcast.git
-$ cd Davcast
-$ mkdir pgo-data && tar -xzf pgo/davcast-pgo.tar.gz -C pgo-data
-$ mkdir build && cd build
-$ FLAGS="-Ofast -march=armv8-a+crc -mtune=cortex-a35 -ftree-vectorize -funsafe-math-optimizations -DNDEBUG -fprofile-use=$PWD/../pgo-data -fprofile-prefix-path=$PWD -fprofile-partial-training -fprofile-correction -Wno-error=coverage-mismatch"
+
+$ git clone --recursive --branch v1.0.0 [https://github.com/djparentx/Davcast.git](https://github.com/djparentx/Davcast.git)
+$cd Davcast$ mkdir pgo-data && tar -xzf pgo/davcast-pgo.tar.gz -C pgo-data
+$mkdir build && cd build$ FLAGS="-Ofast -march=armv8-a+crc -mtune=cortex-a35 -ftree-vectorize -funsafe-math-optimizations -DNDEBUG -fprofile-use=$PWD/../pgo-data -fprofile-prefix-path=$PWD -fprofile-partial-training -fprofile-correction -Wno-error=coverage-mismatch"
 $ cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_GLES=ON -DUSE_VULKAN=ON -DCMAKE_C_FLAGS="$FLAGS" -DCMAKE_CXX_FLAGS="$FLAGS"
 $ make
+
 ```
 
 To build without PGO, skip the `tar` step and leave out the `-fprofile-*` and `-Wno-error=coverage-mismatch` flags.
@@ -138,7 +137,8 @@ To use the tag in a build file or workflow, clone with `--branch v1.0.0` instead
 
 ### Changes
 - RetroAchievements hidden
-- Config and mappings in /home/ark/.config/davcast/
-- Data in /home/ark/.local/share/davcast/
-- Game state files in /$directory/dreamcast/davcast/
-- davcast.log now written to /opt/davcast/davcast.log (falls back to $HOME)
+- Config and mappings in `/roms/tools/DavCastB/conf/davcast/` (upstream DavCast: `/home/ark/.config/davcast/`)
+- Data in `/roms/tools/DavCastB/data/` (upstream DavCast: `/home/ark/.local/share/davcast/`)
+- Game state files in `/$directory/dreamcast/davcast/`
+- Log written to `/roms/tools/DavCastB/davcastb.log` (upstream DavCast: `/opt/davcast/davcast.log`, fallback `$HOME`)
+
